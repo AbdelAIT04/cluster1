@@ -1,0 +1,59 @@
+version: "3.8"
+
+services:
+  garage1:
+    image: dxflrs/garage:v1.0.1
+    container_name: garage1
+    volumes:
+      - ./config/garage1.toml:/etc/garage.toml
+      - garage1_meta:/var/lib/garage/meta
+      - garage1_data:/var/lib/garage/data
+    ports:
+      - "3900:3900"   # S3 API
+      - "3901:3901"   # RPC (communication inter-noeuds)
+      - "3903:3903"   # Admin API
+    networks:
+      - garage_net
+    restart: unless-stopped
+
+  garage2:
+    image: dxflrs/garage:v1.0.1
+    container_name: garage2
+    volumes:
+      - ./config/garage2.toml:/etc/garage.toml
+      - garage2_meta:/var/lib/garage/meta
+      - garage2_data:/var/lib/garage/data
+    ports:
+      - "3910:3900"
+      - "3911:3901"
+      - "3913:3903"
+    networks:
+      - garage_net
+    restart: unless-stopped
+
+  garage3:
+    image: dxflrs/garage:v1.0.1
+    container_name: garage3
+    volumes:
+      - ./config/garage3.toml:/etc/garage.toml
+      - garage3_meta:/var/lib/garage/meta
+      - garage3_data:/var/lib/garage/data
+    ports:
+      - "3920:3900"
+      - "3921:3901"
+      - "3923:3903"
+    networks:
+      - garage_net
+    restart: unless-stopped
+
+networks:
+  garage_net:
+    driver: bridge
+
+volumes:
+  garage1_meta:
+  garage1_data:
+  garage2_meta:
+  garage2_data:
+  garage3_meta:
+  garage3_data:

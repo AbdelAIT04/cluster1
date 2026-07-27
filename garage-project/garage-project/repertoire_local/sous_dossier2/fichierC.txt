@@ -1,0 +1,1 @@
+Contenu du fichier C dans sous_dossier2.

@@ -1,0 +1,21 @@
+metadata_dir = "/var/lib/garage/meta"
+data_dir = "/var/lib/garage/data"
+db_engine = "sqlite"
+
+replication_factor = 3
+
+rpc_bind_addr = "0.0.0.0:3901"
+rpc_public_addr = "garage3:3901"
+rpc_secret = "6c00cf4c8ac3e42b2f0fd7ad8f00e00d5f7cb2f2e6b3f1f2b5b3a2c1d4e5f6a7"
+
+[s3_api]
+s3_region = "garage"
+api_bind_addr = "0.0.0.0:3900"
+root_domain = ".s3.garage.localhost"
+
+[s3_web]
+bind_addr = "0.0.0.0:3902"
+root_domain = ".web.garage.localhost"
+
+[admin]
+api_bind_addr = "0.0.0.0:3903"
